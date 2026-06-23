@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CASA ALMALIO - Amaru Resorts</title>
     <style>
-        /* Réinitialisation des marges et occupation totale de l'écran */
         * {
             margin: 0;
             padding: 0;
@@ -14,15 +13,49 @@
         body, html {
             width: 100%;
             height: 100%;
-            overflow: hidden; /* Supprime les barres de défilement doubles indésirables */
+            overflow: hidden;
             background-color: #fcfcfc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        /* Conteneur principal de l'intégration */
-        .iframe-container {
+        /* Barre de navigation fixe en haut */
+        .custom-nav-container {
+            text-align: center;
+            padding: 15px;
+            background: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 100%;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .custom-nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .custom-btn {
+            display: inline-block;
+            background-color: #2150FE;
+            color: #ffffff !important;
+            text-decoration: none !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: background 0.2s ease;
+            cursor: pointer;
             border: none;
+        }
+        .custom-btn:hover {
+            background-color: #103fd4;
+        }
+        /* Zone d'affichage de l'iframe juste en dessous du menu */
+        .iframe-wrapper {
+            width: 100%;
+            height: calc(100% - 65px); /* Aligne l'iframe sous la barre de navigation */
+            margin-top: 65px;
         }
         iframe {
             width: 100%;
@@ -34,14 +67,39 @@
 </head>
 <body>
 
-    <!-- Intégration de la version publique et épurée de votre Gamma CASA ALMALIO -->
-    <div class="iframe-container">
+    <div class="custom-nav-container">
+        <div class="custom-nav-buttons">
+            <button class="custom-btn" onclick="navigateToSection('welcome')">01 — Welcome Home →</button>
+            <button class="custom-btn" onclick="navigateToSection('story')">02 — The Story →</button>
+            <button class="custom-btn" onclick="navigateToSection('villa')">03 — Villa Essentials →</button>
+        </div>
+    </div>
+
+    <div class="iframe-wrapper">
         <iframe 
+            id="gamma-frame"
             src="https://gamma.app/embed/l2hwgj420cncd1g" 
             allow="fullscreen" 
             title="CASA ALMALIO">
         </iframe>
     </div>
+
+    <script>
+        function navigateToSection(sectionId) {
+            const iframe = document.getElementById('gamma-frame');
+            const baseUrl = "https://gamma.app/embed/l2hwgj420cncd1g";
+            
+            if (sectionId === 'welcome') {
+                iframe.src = baseUrl;
+            } else if (sectionId === 'story') {
+                // Force le rechargement de l'iframe directement sur l'identifiant de la carte Story
+                iframe.src = baseUrl + "?cardId=story"; 
+            } else if (sectionId === 'villa') {
+                // Force le rechargement de l'iframe directement sur l'identifiant de la carte Villa
+                iframe.src = baseUrl + "?cardId=villa";
+            }
+        }
+    </script>
 
 </body>
 </html>
